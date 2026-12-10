@@ -1,0 +1,28 @@
+name: Build Football Simulator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar ambiente
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++
+
+      - name: Compilar
+        run: |
+          cd native
+          cmake -S . -B build
+          cmake --build build
+
+      - name: Guardar executável
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-simulator
+          path: native/build/football_simulator
